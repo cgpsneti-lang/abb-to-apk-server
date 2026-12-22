@@ -1,0 +1,14 @@
+{
+  "name": "aab-to-apk-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Temporary bundletool-based Android App Bundle converter",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}
