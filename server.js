@@ -13,16 +13,14 @@ const run = promisify(execFile);
 const PORT = process.env.PORT || 8080;
 const MAX_BYTES = 500 * 1024 * 1024;
 const BUNDLETOOL = process.env.BUNDLETOOL_JAR || "/opt/bundletool.jar";
-const ALLOWED_ORIGINS = new Set(["https://headless-eqmidukojkm-cgpsneti-1408.wix-site-host.com"]);
+// Public, credential-free converter API: allow Wix-hosted pages and browser clients.
+const ALLOWED_ORIGINS = "*";
 app.disable("x-powered-by");
 app.use((req, res, next) => {
-  const origin = req.headers.origin;
-  if (!origin || ALLOWED_ORIGINS.has(origin)) {
-    if (origin) res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
-    res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-  }
+  res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGINS);
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Max-Age", "86400");
   if (req.method === "OPTIONS") return res.sendStatus(204);
   next();
 });
